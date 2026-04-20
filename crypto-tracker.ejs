@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 CryptoTrack Pro • Ultimate Features</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1f3a 0%, #0f1329 100%);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #2a2f4a;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 210, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 210, 255, 0.6); }
+        }
+
+        .logo-icon i {
+            font-size: 24px;
+            color: white;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stats-mini {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-mini-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.05);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .stat-mini-item i {
+            color: #00d2ff;
+        }
+
+        /* Market Cards */
+        .market-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .market-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid #2a2f4a;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .market-card:hover {
+            background: rgba(255,255,255,0.05);
+            transform: translateY(-2px);
+        }
+
+        .card-label {
+            color: #8892b0;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+        }
+
+        .card-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .card-change {
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .positive { color: #10b981; }
+        .negative { color: #ef4444; }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8892b0;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            background: #1a1f3a;
+            border: 1px solid #2a2f4a;
+            border-radius: 25px;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        #searchInput:focus {
+            border-color: #00d2ff;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            background: #1a1f3a;
+            color: white;
+            border: 1px solid #2a2f4a;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn.active {
+            background: #00d2ff;
+            border-color: #00d2ff;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: #1a1f3a;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #2a2f4a;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .chart-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .chart-controls {
+            display: flex;
+            gap: 5px;
+        }
+
+        .chart-btn {
+            padding: 6px 12px;
+            background: #0f1329;
+            border: 1px solid #2a2f4a;
+            border-radius: 15px;
+            color: #8892b0;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chart-btn.active {
+            background: #00d2ff;
+            color: white;
+            border-color: #00d2ff;
+        }
+
+        #marketChart {
+            height: 250px !important;
+            width: 100% !important;
+        }
+
+        /* Quick Stats Bar */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .quick-stat {
+            background: #1a1f3a;
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid #2a2f4a;
+            text-align: center;
+        }
+
+        .quick-stat .label {
+            color: #8892b0;
+            font-size: 0.75rem;
+            margin-bottom: 5px;
+        }
+
+        .quick-stat .value {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        /* Table */
+        .table-wrapper {
+            background: #1a1f3a;
+            border-radius: 16px;
+            padding: 5px;
+            border: 1px solid #2a2f4a;
+            overflow: hidden;
+        }
+
+        .table-scroll {
+            max-height: 500px;
+            overflow-y: auto;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            background: #1a1f3a;
+            z-index: 10;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px 10px;
+            color: #8892b0;
+            font-weight: 500;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #2a2f4a;
+            cursor: pointer;
+        }
+
+        th:hover {
+            color: #00d2ff;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #2a2f4a;
+            font-size: 0.9rem;
+        }
+
+        tbody tr {
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        tbody tr:hover {
+            background: rgba(0, 210, 255, 0.05);
+        }
+
+        .coin-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .coin-cell img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .coin-name {
+            font-weight: 600;
+        }
+
+        .coin-symbol {
+            color: #8892b0;
+            font-size: 0.8rem;
+        }
+
+        .price {
+            font-weight: 600;
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            color: #8892b0;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .favorite-btn.active {
+            color: #fbbf24;
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .alert-badge {
+            background: #3a7bd5;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin-left: 5px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1f3a;
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 900px;
+            width: 95%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid #2a2f4a;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #8892b0;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: #ef4444;
+        }
+
+        #modalChart {
+            height: 300px !important;
+            margin-bottom: 20px;
+        }
+
+        .modal-chart-controls {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: #0f1329;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .stat-label {
+            color: #8892b0;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .alert-section {
+            background: #0f1329;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .alert-input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .alert-input {
+            flex: 1;
+            padding: 10px;
+            background: #1a1f3a;
+            border: 1px solid #2a2f4a;
+            border-radius: 8px;
+            color: white;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #8892b0;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(0, 210, 255, 0.1);
+            border-top-color: #00d2ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 2000;
+        }
+
+        .toast {
+            background: #1a1f3a;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            margin-top: 10px;
+            border: 1px solid #00d2ff;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            animation: slideIn 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Footer */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding: 15px;
+            color: #8892b0;
+            font-size: 0.85rem;
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .watchlist-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .market-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .quick-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .stats-mini {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div class="header-top">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h1>CryptoTrack Pro</h1>
+            </div>
+            <div class="stats-mini">
+                <div class="stat-mini-item">
+                    <i class="fas fa-database"></i>
+                    <span id="totalCoins">--</span> Coins
+                </div>
+                <div class="stat-mini-item">
+                    <i class="fas fa-chart-bar"></i>
+                    24h Vol: <span id="totalVolumeMini">--</span>
+                </div>
+                <div class="stat-mini-item">
+                    <i class="fas fa-star"></i>
+                    <span id="favCount">0</span> Favs
+                </div>
+            </div>
+        </div>
+        
+        <!-- Market Cards -->
+        <div class="market-cards">
+            <div class="market-card" onclick="showGlobalStats()">
+                <div class="card-label">Global Market Cap</div>
+                <div class="card-value" id="globalMcap">$--</div>
+                <div class="card-change" id="mcapChange">--</div>
+            </div>
+            <div class="market-card" onclick="showVolumeAnalysis()">
+                <div class="card-label">24h Volume</div>
+                <div class="card-value" id="globalVolume">$--</div>
+                <div class="card-change" id="volumeChange">--</div>
+            </div>
+            <div class="market-card" onclick="showDominanceChart()">
+                <div class="card-label">BTC Dominance</div>
+                <div class="card-value" id="btcDominance">--%</div>
+                <div class="card-change" id="dominanceChange">--</div>
+            </div>
+            <div class="market-card" onclick="showFearGreedDetails()">
+                <div class="card-label">Fear & Greed Index</div>
+                <div class="card-value" id="fearGreed">--</div>
+                <div class="card-change" id="fgStatus">--</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Stats Bar -->
+    <div class="quick-stats">
+        <div class="quick-stat">
+            <div class="label">Top Gainer 24h</div>
+            <div class="value" id="topGainer">--</div>
+        </div>
+        <div class="quick-stat">
+            <div class="label">Top Loser 24h</div>
+            <div class="value" id="topLoser">--</div>
+        </div>
+        <div class="quick-stat">
+            <div class="label">Most Traded</div>
+            <div class="value" id="mostTraded">--</div>
+        </div>
+        <div class="quick-stat">
+            <div class="label">Market Sentiment</div>
+            <div class="value" id="sentiment">--</div>
+        </div>
+        <div class="quick-stat">
+            <div class="label">ATH Coins</div>
+            <div class="value" id="athCount">--</div>
+        </div>
+        <div class="quick-stat">
+            <div class="label">Alerts Active</div>
+            <div class="value" id="alertCount">0</div>
+        </div>
+    </div>
+    
+    <!-- Controls -->
+    <div class="controls">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search coins... (BTC, ETH)" autocomplete="off">
+        </div>
+        <button class="btn btn-primary" id="refreshBtn">
+            <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+        <button class="btn" id="sortMcCap">
+            <i class="fas fa-sort-amount-down"></i> Market Cap
+        </button>
+        <button class="btn" id="sortChange">
+            <i class="fas fa-percent"></i> 24h %
+        </button>
+        <button class="btn" id="sortVolume">
+            <i class="fas fa-chart-line"></i> Volume
+        </button>
+        <button class="btn" id="showFavBtn">
+            <i class="fas fa-star"></i> Favorites
+        </button>
+        <button class="btn" id="exportBtn">
+            <i class="fas fa-download"></i> Export
+        </button>
+        <button class="btn" id="compareBtn">
+            <i class="fas fa-balance-scale"></i> Compare
+        </button>
+        <button class="btn" id="watchlistBtn">
+            <i class="fas fa-eye"></i> Watchlist
+        </button>
+    </div>
+    
+    <!-- Chart -->
+    <div class="chart-container">
+        <div class="chart-header">
+            <h3><i class="fas fa-chart-line" style="color: #00d2ff; margin-right: 8px;"></i>Market Overview</h3>
+            <div class="chart-controls">
+                <button class="chart-btn active" data-days="1">24h</button>
+                <button class="chart-btn" data-days="7">7d</button>
+                <button class="chart-btn" data-days="30">30d</button>
+                <button class="chart-btn" data-days="90">90d</button>
+                <button class="chart-btn" data-days="365">1y</button>
+            </div>
+        </div>
+        <canvas id="marketChart"></canvas>
+    </div>
+    
+    <!-- Table -->
+    <div class="table-wrapper">
+        <div class="table-scroll">
+            <div id="tableContent">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading market data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <div class="live-indicator">
+            <span class="live-dot"></span>
+            <span>Live Updates • Auto-refresh 30s</span>
+        </div>
+        <div>
+            <span>Data: CoinGecko API • </span>
+            <span id="lastUpdate">Just now</span>
+        </div>
+        <div>
+            <span>Press ? for shortcuts • </span>
+            <span id="portfolioValue">Portfolio: $0</span>
+        </div>
+    </div>
+</div>
+
+<!-- Coin Detail Modal -->
+<div class="modal" id="coinModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div id="modalTitle" style="display: flex; align-items: center; gap: 10px;">
+                <!-- Dynamic -->
+            </div>
+            <button class="close-btn" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Modal Chart Controls -->
+        <div class="modal-chart-controls">
+            <button class="chart-btn active" data-modal-days="1">24h</button>
+            <button class="chart-btn" data-modal-days="7">7d</button>
+            <button class="chart-btn" data-modal-days="30">30d</button>
+            <button class="chart-btn" data-modal-days="90">90d</button>
+            <button class="chart-btn" data-modal-days="365">1y</button>
+            <button class="chart-btn" data-modal-days="max">Max</button>
+        </div>
+        
+        <canvas id="modalChart"></canvas>
+        
+        <div class="stats-grid" id="modalStats">
+            <!-- Dynamic -->
+        </div>
+        
+        <!-- Price Alert Section -->
+        <div class="alert-section">
+            <h4 style="margin-bottom: 15px;">
+                <i class="fas fa-bell"></i> Set Price Alert
+            </h4>
+            <div class="alert-input-group">
+                <input type="number" id="alertPrice" class="alert-input" placeholder="Target price (USD)" step="any">
+                <select id="alertCondition" class="alert-input" style="width: auto;">
+                    <option value="above">Above</option>
+                    <option value="below">Below</option>
+                </select>
+                <button class="btn btn-primary" onclick="setPriceAlert()">
+                    <i class="fas fa-bell"></i> Set Alert
+                </button>
+            </div>
+            <div id="activeAlerts" style="margin-top: 15px;">
+                <!-- Active alerts will show here -->
+            </div>
+        </div>
+        
+        <!-- Add to Watchlist Button -->
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <button class="btn btn-primary" onclick="addToWatchlist()">
+                <i class="fas fa-eye"></i> Add to Watchlist
+            </button>
+            <button class="btn" onclick="addToPortfolio()">
+                <i class="fas fa-wallet"></i> Add to Portfolio
+            </button>
+            <button class="btn" onclick="shareCoin()">
+                <i class="fas fa-share"></i> Share
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Compare Modal -->
+<div class="modal" id="compareModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-balance-scale"></i> Compare Coins</h3>
+            <button class="close-btn" onclick="closeCompareModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+                <select id="coin1Select" class="alert-input" style="width: 100%; margin-bottom: 15px;">
+                    <option value="">Select Coin 1</option>
+                </select>
+                <div id="coin1Details"></div>
+            </div>
+            <div>
+                <select id="coin2Select" class="alert-input" style="width: 100%; margin-bottom: 15px;">
+                    <option value="">Select Coin 2</option>
+                </select>
+                <div id="coin2Details"></div>
+            </div>
+        </div>
+        <canvas id="compareChart" style="height: 300px; margin-top: 20px;"></canvas>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="/js/crypto-tracker.js"></script>
+</body>
+</html>
